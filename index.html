@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FiltraMass | Productos agropecuarios</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand" aria-label="FiltraMass">
+          <div class="brand-mark">F</div>
+          <div>
+            <strong>FiltraMass</strong>
+            <span>Agropecuaria y ordeño mecánico</span>
+          </div>
+        </div>
+
+        <nav class="nav" aria-label="Navegación principal">
+          <a href="#inicio">Inicio</a>
+          <a href="#clientes">Clientes</a>
+          <a href="#productos">Productos</a>
+          <a href="#carrito">Carrito</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero" id="inicio">
+        <article class="hero-card">
+          <span class="eyebrow">Venta organizada de insumos agropecuarios</span>
+          <h1>FiltraMass para embudos, collares, filtros y ordeño mecánico.</h1>
+          <p>
+            Un software simple y claro para registrar clientes, administrar
+            productos agropecuarios y armar pedidos con carrito de compras.
+            Diseñado con estética verde y blanca, ideal para mostrar en
+            computador y también en celular.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#productos">Ver productos</a>
+            <a class="btn btn-secondary" href="#clientes">Registrar cliente</a>
+          </div>
+        </article>
+
+        <aside class="hero-side">
+          <div class="panel">
+            <div class="stat-grid">
+              <div class="stat">
+                <strong id="totalProducts">4</strong>
+                <span>Productos base</span>
+              </div>
+              <div class="stat">
+                <strong id="totalClients">0</strong>
+                <span>Clientes registrados</span>
+              </div>
+              <div class="stat">
+                <strong id="totalCartItems">0</strong>
+                <span>Unidades en carrito</span>
+              </div>
+              <div class="stat">
+                <strong id="cartTotal">$0</strong>
+                <span>Total acumulado</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mini-note">
+            <strong>Especializado en:</strong>
+            <p class="help">
+              Embudos, collar de ganado, filtros y filtros lineales de ordeño
+              mecánico. También puedes agregar nuevos productos desde el
+              sistema.
+            </p>
+          </div>
+        </aside>
+      </section>
+
+      <section class="section" id="clientes">
+        <div class="section-header">
+          <div>
+            <h2>Registro de clientes</h2>
+            <p>Guarda los datos básicos del comprador para cada pedido.</p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Nuevo cliente</h3>
+            <form id="clientForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="clientName">Nombre completo</label>
+                  <input
+                    id="clientName"
+                    name="clientName"
+                    type="text"
+                    placeholder="Ej. Juan Pérez"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="clientId">Documento / NIT</label>
+                  <input
+                    id="clientId"
+                    name="clientId"
+                    type="text"
+                    placeholder="Ej. 900123456"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="clientPhone">Teléfono</label>
+                  <input
+                    id="clientPhone"
+                    name="clientPhone"
+                    type="tel"
+                    placeholder="Ej. 320 000 0000"
+                  />
+                </div>
+                <div class="field">
+                  <label for="clientCity">Ciudad / Municipio</label>
+                  <input
+                    id="clientCity"
+                    name="clientCity"
+                    type="text"
+                    placeholder="Ej. Ibagué"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="clientAddress">Dirección</label>
+                  <input
+                    id="clientAddress"
+                    name="clientAddress"
+                    type="text"
+                    placeholder="Ej. Vereda El Rosario"
+                  />
+                </div>
+                <div class="field full">
+                  <label for="clientNotes">Observaciones</label>
+                  <textarea
+                    id="clientNotes"
+                    name="clientNotes"
+                    placeholder="Preferencias, forma de pago, entrega, etc."
+                  ></textarea>
+                </div>
+              </div>
+              <div class="toolbar" style="margin-top: 14px">
+                <button class="btn btn-primary" type="submit">
+                  Guardar cliente
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  id="clearClients"
+                >
+                  Limpiar registros
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Clientes registrados</h3>
+            <div class="table-wrap">
+              <table aria-label="Lista de clientes">
+                <thead>
+                  <tr>
+                    <th>Nombre</th>
+                    <th>Documento</th>
+                    <th>Teléfono</th>
+                    <th>Ciudad</th>
+                  </tr>
+                </thead>
+                <tbody id="clientTableBody">
+                  <tr>
+                    <td colspan="4" class="empty">
+                      Aún no hay clientes guardados.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="help">
+              Los clientes se almacenan en esta sesión del navegador para
+              facilitar la demostración.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="productos">
+        <div class="section-header">
+          <div>
+            <h2>Productos</h2>
+            <p>
+              Administra el catálogo agropecuario y agrega productos al carrito.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Registrar producto</h3>
+            <form id="productForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="productName">Nombre</label>
+                  <input
+                    id="productName"
+                    type="text"
+                    placeholder="Ej. Filtro lineal 4 salidas"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="productCategory">Categoría</label>
+                  <select id="productCategory">
+                    <option value="Todos">Todos</option>
+                    <option value="Embudos">Embudos</option>
+                    <option value="Collares de ganado">
+                      Collares de ganado
+                    </option>
+                    <option value="Filtros">Filtros</option>
+                    <option value="Ordeño mecánico">Ordeño mecánico</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="productPrice">Precio</label>
+                  <input
+                    id="productPrice"
+                    type="number"
+                    min="0"
+                    step="1000"
+                    placeholder="Ej. 45000"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="productStock">Inventario</label>
+                  <input
+                    id="productStock"
+                    type="number"
+                    min="0"
+                    step="1"
+                    placeholder="Ej. 20"
+                    required
+                  />
+                </div>
+                <div class="field full">
+                  <label for="productDescription">Descripción</label>
+                  <textarea
+                    id="productDescription"
+                    placeholder="Describe el producto, medida, uso o compatibilidad."
+                    required
+                  ></textarea>
+                </div>
+              </div>
+              <div class="toolbar" style="margin-top: 14px">
+                <button class="btn btn-primary" type="submit">
+                  Agregar producto
+                </button>
+                <button
+                  class="btn btn-secondary"
+                  type="button"
+                  id="resetFilters"
+                >
+                  Ver todos
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel">
+            <h3>Filtro de catálogo</h3>
+            <div class="chips" id="categoryChips"></div>
+            <p class="help">
+              Selecciona una categoría para ver solo los artículos relacionados
+              con el trabajo agropecuario.
+            </p>
+          </div>
+        </div>
+
+        <div class="cards" id="productGrid" style="margin-top: 18px"></div>
+      </section>
+
+      <section class="section" id="carrito">
+        <div class="section-header">
+          <div>
+            <h2>Carrito de compras</h2>
+            <p>
+              Revisa cantidades, elimina productos y calcula el total en tiempo
+              real.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="panel">
+            <h3>Resumen del carrito</h3>
+            <div id="cartContainer" class="cart-list"></div>
+            <div class="cart-summary">
+              <div class="summary-row">
+                <span>Productos</span>
+                <span id="cartCount">0</span>
+              </div>
+              <div class="summary-row total">
+                <span>Total</span>
+                <span id="cartGrandTotal">$0</span>
+              </div>
+              <div class="toolbar">
+                <button class="btn btn-primary" id="checkoutBtn" type="button">
+                  Finalizar compra
+                </button>
+                <button class="btn btn-secondary" id="clearCart" type="button">
+                  Vaciar carrito
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>Información rápida</h3>
+            <div class="mini-note">
+              <strong>Flujo de uso</strong>
+              <p class="help">
+                1. Registra el cliente. 2. Agrega o revisa productos. 3. Pulsa
+                <em>Agregar al carrito</em>. 4. Ajusta cantidades y finaliza la
+                compra.
+              </p>
+            </div>
+            <div style="height: 14px"></div>
+            <div class="mini-note">
+              <strong>Ideal para demo comercial</strong>
+              <p class="help">
+                Esta versión es visual y funcional en HTML, CSS y JS. Si
+                quieres, después la podemos convertir en un sistema con
+                almacenamiento real, facturación o base de datos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note">
+        FiltraMass - productos agropecuarios, registros y carrito responsive.
+      </p>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
